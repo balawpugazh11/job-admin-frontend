@@ -1,0 +1,219 @@
+.searchContainer {
+  width: 1440px;
+  height: 214px;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 14px 0px rgba(198, 191, 191, 0.25);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  margin: 0 auto;
+}
+
+.searchInputContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.searchIcon {
+  width: 18.07px;
+  height: 16px;
+  border: 1.5px solid #686868;
+  color: #686868;
+}
+
+.searchInput {
+  width: 179px;
+  height: 22px;
+  font-family: "Satoshi Variable", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #686868;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: center;
+}
+
+.searchInput::placeholder {
+  color: #686868;
+  text-align: center;
+}
+
+.dropdownContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.locationIcon {
+  width: 16px;
+  height: 21.01px;
+  border: 1.5px solid #686868;
+  color: #686868;
+}
+
+.dropdownText {
+  font-family: "Satoshi Variable", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #686868;
+  cursor: pointer;
+}
+
+.preferredLocation {
+  width: 134px;
+  height: 22px;
+}
+
+.jobType {
+  width: 64px;
+  height: 22px;
+}
+
+.dropdownIcon {
+  width: 24px;
+  height: 24px;
+  color: #686868;
+  cursor: pointer;
+}
+
+.salaryContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.salaryLabel {
+  font-family: "Satoshi Variable", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #222222;
+  width: 126px;
+  height: 22px;
+}
+
+.salaryRange {
+  font-family: "Satoshi Variable", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #222222;
+  width: 93px;
+  height: 22px;
+}
+
+.sliderContainer {
+  position: relative;
+  width: 170px;
+  height: 5px;
+  background-color: #e5e5e5;
+  border-radius: 2.5px;
+  margin-top: 8px;
+}
+
+.sliderTrack {
+  position: absolute;
+  height: 100%;
+  background-color: #222222;
+  border-radius: 2.5px;
+}
+
+.sliderHandle {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: #ffffff;
+  border: 5px solid #000000;
+  border-radius: 50%;
+  top: -5px;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.sliderHandle.left {
+  left: 20%;
+}
+
+.sliderHandle.right {
+  left: 80%;
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .searchContainer {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+  }
+  .filterSection {
+    gap: 16px;
+  }
+  .salaryContainer {
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .searchContainer {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+    gap: 20px;
+  }
+  .filterSection {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .searchInputContainer {
+    max-width: 100%;
+  }
+}
+
+/* Dropdown Menu */
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  margin-top: 4px;
+}
+.dropdownItem {
+  padding: 12px 16px;
+  font-family: "Satoshi Variable", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #222222;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+}
+.dropdownItem:hover {
+  background-color: #f8f9fa;
+}
+.dropdownItem:last-child {
+  border-bottom: none;
+}

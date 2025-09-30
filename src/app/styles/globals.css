@@ -1,0 +1,200 @@
+.navbar {
+  width: 890px;
+  height: 80px;
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+  border-radius: 122px;
+  box-shadow: 0px 0px 20px 0px rgba(127, 127, 127, 0.1);
+  padding-left: 26px;
+  padding-right: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 21px auto 0 auto;
+  position: relative;
+  margin-bottom: 32px;
+}
+.logo-area {
+  width: 10px;
+  height: 48px;
+  border-radius: 12px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.nav-items {
+  width: 550px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.action-btn-area {
+  width: 120px;
+  height: 44.68px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.nav-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+}
+.create-job-btn {
+  width: 120px;
+  height: 40px;
+  background: linear-gradient(180deg, #a128ff 0%, #6100ad 113.79%);
+  border-radius: 40px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+/* Frame 48102946 */
+.frame-48102946 {
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+
+  position: absolute;
+  width: 1312px;
+  height: 360px;
+  left: 64px;
+  top: 265px;
+}
+
+/* Home layout */
+.main-container {
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  gap: 16px;
+  align-items: center;
+  margin: 24px auto 32px;
+}
+.filter-item {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.filter-item input,
+.filter-item select {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+.filter-item.range label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+.range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.range-inputs .dash { color: #999; }
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.job-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 6px 16px rgba(0,0,0,0.06);
+  padding: 20px;
+  width: 316px;
+  height: 360px;
+  opacity: 1;
+}
+.job-card-header { display: flex; align-items: center; justify-content: space-between; }
+.job-card-logo {
+  width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center;
+  background: #f4f6fb; color: #333; font-weight: 700; font-size: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.job-card-badge {
+  background: #E6F0FF; color: #2F67F7; border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+}
+.job-card-title { margin: 14px 0 8px; font-size: 18px; font-weight: 700; color: #222; }
+.job-card-meta { display: flex; gap: 16px; color: #666; font-size: 14px; margin-bottom: 8px; }
+.job-card-list { margin: 0 0 16px 16px; color: #555; font-size: 14px; }
+.job-card-list li { margin-bottom: 6px; }
+.apply-btn {
+  width: 100%; height: 44px; border-radius: 10px; border: none; cursor: pointer;
+  background: #19A0FF; color: #fff; font-weight: 700; font-size: 16px;
+}
+.apply-btn:hover { background: #118BE0; }
+
+@media (max-width: 1200px) {
+  .jobs-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .jobs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .jobs-grid { grid-template-columns: 1fr; }
+}
+
+/* Overlay for create job */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.overlay-content {
+  position: fixed;
+  width: 848px;
+  height: 779px;
+  top: 117px;
+  left: 296px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+.overlay-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.overlay-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
