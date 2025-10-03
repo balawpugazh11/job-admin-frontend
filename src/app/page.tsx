@@ -62,6 +62,20 @@ export default function HomePage() {
         "Filter destinations based on interests and travel style, and create personalized",
       ],
     },
+        {
+      company: "Swiggy",
+      title: "UX/UI Designer",
+      experience: "1-3 yr Exp",
+      location: "Onsite",
+      jobType: "Full-time",
+      salary: "12LPA",
+      timeAgo: "24h Ago",
+      description: [
+        "A user-friendly interface lets you browse stunning photos and videos",
+        "Filter destinations based on interests and travel style, and create personalized",
+      ],
+    },
+
   ]);
 
   const handleFilterChange = ({ type, value }: { type: FilterType; value: any }) => {

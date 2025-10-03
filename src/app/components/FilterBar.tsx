@@ -1,13 +1,13 @@
 "use client";
-import React from 'react'
-import { RangeSlider } from '@mantine/core'
+import React from "react";
+import { RangeSlider } from "@mantine/core";
 
 export interface FilterBarProps {
-  title: string
-  location: string
-  jobType: string
-  salaryRange: [number, number]
-  onFilterChange: (args: { type: 'title' | 'location' | 'jobType' | 'salaryRange'; value: any }) => void
+  title: string;
+  location: string;
+  jobType: string;
+  salaryRange: [number, number];
+  onFilterChange: (args: { type: "title" | "location" | "jobType" | "salaryRange"; value: any }) => void;
 }
 
 export default function FilterBar({
@@ -18,30 +18,28 @@ export default function FilterBar({
   onFilterChange,
 }: FilterBarProps) {
   const emit = React.useCallback(
-    (args: { type: 'title' | 'location' | 'jobType' | 'salaryRange'; value: any }) => {
-      if (typeof onFilterChange === 'function') {
+    (args: { type: "title" | "location" | "jobType" | "salaryRange"; value: any }) => {
+      if (typeof onFilterChange === "function") {
         onFilterChange(args);
       }
     },
     [onFilterChange]
   );
+
   return (
     <div className="filter-bar">
-      <div className="filter-item search">
+      <div className={`filter-item ${title ? "active" : ""}`}>
         <input
           type="text"
           placeholder="Search By Job Title, Role"
           value={title}
-          suppressHydrationWarning
-          onChange={(e) => emit({ type: 'title', value: e.target.value })}
+          onChange={e => emit({ type: "title", value: e.target.value })}
         />
       </div>
-
-      <div className="filter-item select">
+      <div className={`filter-item ${location ? "active" : ""}`}>
         <select
-          suppressHydrationWarning
           value={location}
-          onChange={(e) => emit({ type: 'location', value: e.target.value })}
+          onChange={e => emit({ type: "location", value: e.target.value })}
         >
           <option value="">Preferred Location</option>
           <option value="Remote">Remote</option>
@@ -49,12 +47,10 @@ export default function FilterBar({
           <option value="Hybrid">Hybrid</option>
         </select>
       </div>
-
-      <div className="filter-item select">
+      <div className={`filter-item ${jobType ? "active" : ""}`}>
         <select
-          suppressHydrationWarning
           value={jobType}
-          onChange={(e) => emit({ type: 'jobType', value: e.target.value })}
+          onChange={e => emit({ type: "jobType", value: e.target.value })}
         >
           <option value="">Job type</option>
           <option value="Full-time">Full-time</option>
@@ -63,18 +59,20 @@ export default function FilterBar({
           <option value="Internship">Internship</option>
         </select>
       </div>
-
-      <div className="filter-item range">
-        <label>Salary Per Month</label>
+      <div className="filter-item">
         <RangeSlider
           min={0}
-          max={100}
+          max={30}
+          step={1}
+          label="Salary Per Month"
           value={salaryRange}
-          onChange={(val) => emit({ type: 'salaryRange', value: val as [number, number] })}
+          onChange={v => emit({ type: "salaryRange", value: v })}
+          marks={[
+            { value: 0, label: "0L" },
+            { value: 30, label: "30L+" },
+          ]}
         />
       </div>
     </div>
-  )
+  );
 }
-
-

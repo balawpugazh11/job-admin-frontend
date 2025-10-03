@@ -1,4 +1,6 @@
 import React from "react";
+import styles from "../styles/JobCard.module.css";
+import { IconUser, IconMapPin, IconCash, IconBriefcase } from '@tabler/icons-react';
 
 export interface JobCardProps {
   company?: string;
@@ -12,43 +14,34 @@ export interface JobCardProps {
 }
 
 export default function JobCard(props: JobCardProps) {
-  const {
-    company,
-    title,
-    experience,
-    location,
-    jobType,
-    salary,
-    timeAgo,
-    description,
-  } = props;
-
+  const { company, title, experience, location, jobType, salary, timeAgo, description } = props;
   return (
-    <div className="job-card">
-      <div className="job-card-header">
-        <div className="job-card-logo" aria-hidden>{company?.[0] ?? '•'}</div>
-        {timeAgo ? <div className="job-card-badge">{timeAgo}</div> : null}
+    <div className={styles["job-card"]}>
+      <div className={styles["job-card-header"]}>
+        <div className={styles["job-card-logo"]} aria-hidden>
+          
+          {company ? company[0].toUpperCase() : "?"}
+        </div>
+        {timeAgo && (
+          <div className={styles["job-card-badge"]}>{timeAgo}</div>
+        )}
       </div>
-
-      <h3 className="job-card-title">{title || 'Untitled Role'}</h3>
-
-      <div className="job-card-meta">
-        <span title="Experience">👥 {experience || '—'}</span>
-        <span title="Work mode">🏢 {location || '—'}</span>
-        <span title="Salary">🧱 {salary || '—'}</span>
+      <h3 className={styles["job-card-title"]}>{title || "Untitled Role"}</h3>
+      <div className={styles["job-card-meta"]}>
+        <span className={styles.icon}><IconUser size={15} /></span>{experience}
+        <span className={styles.icon}><IconMapPin size={15} /></span>{location}
+        <span className={styles.icon}><IconCash size={15} /></span>{salary}
       </div>
-
-      <ul className="job-card-list">
-        {description?.map((item, i) => (
-          <li key={i}>{item}</li>
-        ))}
-      </ul>
-
-      <button type="button" className="apply-btn" suppressHydrationWarning>
+      {description && description.length > 0 && (
+        <ul className={styles["job-card-list"]}>
+          {description.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className={styles["apply-btn"]} suppressHydrationWarning>
         Apply Now
       </button>
     </div>
   );
 }
-
-

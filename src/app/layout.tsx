@@ -1,28 +1,22 @@
 import "@mantine/core/styles.css";
 import "./styles/globals.css";
-import {
-  ColorSchemeScript,
-  mantineHtmlProps,
-} from "@mantine/core";
+import { ColorSchemeScript } from "@mantine/core";
 import React, { ReactNode } from "react";
 import { Providers } from "./providers";
 
-export const metadata = {
-  title: "My Mantine app",
-  description: "I have followed setup instructions carefully",
-};
+// Do NOT spread non-static mantineHtmlProps—this often causes hydration mismatch
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
+    <html lang="en">
       <head>
         <ColorSchemeScript />
       </head>
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );
 }
-
-
